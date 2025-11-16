@@ -10,6 +10,8 @@ interface ResponsiveImageProps {
   loading?: 'lazy' | 'eager';
   decoding?: 'async' | 'sync' | 'auto';
   priority?: boolean;
+  avifSrc?: string;
+  webpSrc?: string;
 }
 
 const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
@@ -19,7 +21,9 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   sizes = "100vw",
   loading = "lazy",
   decoding = "async",
-  priority = false
+  priority = false,
+  avifSrc,
+  webpSrc
 }) => {
   
   // Generate optimized image paths
@@ -33,15 +37,15 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
   
 
   // Use modern formats if available, fallback to original
-  const useAvif = isOptimized; // AVIF exists for optimized images
-  const useWebp = isOptimized; // WebP exists for optimized images
+  const useAvif = Boolean(avifSrc) || isOptimized; // Prefer explicit imports
+  const useWebp = Boolean(webpSrc) || isOptimized; // Prefer explicit imports
 
   return (
     <picture className={className}>
       {/* AVIF format - best compression, modern browsers */}
       {useAvif && (
         <source
-          srcSet={`${imageBaseName}.avif`}
+          srcSet={avifSrc || `${imageBaseName}.avif`}
           sizes={sizes}
           type="image/avif"
         />
@@ -50,7 +54,7 @@ const ResponsiveImage: React.FC<ResponsiveImageProps> = ({
       {/* WebP format - good compression, wide browser support */}
       {useWebp && (
         <source
-          srcSet={`${imageBaseName}.webp`}
+          srcSet={webpSrc || `${imageBaseName}.webp`}
           sizes={sizes}
           type="image/webp"
         />

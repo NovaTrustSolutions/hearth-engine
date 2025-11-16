@@ -1,5 +1,8 @@
 import React from 'react';
-import logoImage from '@/assets/hearth-white.png';
+import logoImagePng from '@/assets/optimized/hearth-white.png';
+import logoImageWebp from '@/assets/optimized/hearth-white.webp';
+import logoImageAvif from '@/assets/optimized/hearth-white.avif';
+import ResponsiveImage from '@/components/ui/responsive-image';
 
 interface LogoProps {
   className?: string;
@@ -22,10 +25,18 @@ const Logo: React.FC<LogoProps> = ({
   };
 
   return (
-    <img
-      src={logoImage}
+    <ResponsiveImage
+      src={logoImagePng}
+      webpSrc={logoImageWebp}
+      avifSrc={logoImageAvif}
       alt={alt}
       className={`object-contain ${sizeClasses[size]} ${className}`}
+      sizes={
+        size === 'xxl' ? '160px' :
+        size === 'xl' ? '80px' :
+        size === 'lg' ? '64px' :
+        size === 'md' ? '48px' : '32px'
+      }
     />
   );
 };

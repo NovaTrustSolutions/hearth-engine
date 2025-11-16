@@ -1,6 +1,8 @@
 import React from 'react';
 // HearthBeacon logo with transparent background
-import logoImage from '@/assets/optimized/hearth-white.png';
+import logoImagePng from '@/assets/optimized/hearth-white.png';
+import logoImageWebp from '@/assets/optimized/hearth-white.webp';
+import logoImageAvif from '@/assets/optimized/hearth-white.avif';
 import ResponsiveImage from '@/components/ui/responsive-image';
 
 interface HeaderLogoProps {
@@ -28,10 +30,17 @@ const HeaderLogo: React.FC<HeaderLogoProps> = ({
   return (
     <div className="logo-container">
       <ResponsiveImage
-        src={logoImage}
+        src={logoImagePng}
+        webpSrc={logoImageWebp}
+        avifSrc={logoImageAvif}
         alt={alt}
         className={`logo-image ${sizeClasses[size]} ${className}`}
-        sizes={`${sizeClasses[size].split('h-')[1].split(' ')[0]}px`}
+        sizes={
+          size === 'xxl' ? '128px' :
+          size === 'xl' ? '64px' :
+          size === 'lg' ? '64px' :
+          size === 'md' ? '48px' : '32px'
+        }
         style={{
           backgroundColor: 'transparent',
           filter: 'drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1))',

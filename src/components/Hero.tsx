@@ -1,5 +1,7 @@
 import heroImg from "@/assets/optimized/hero-hearth-beacon.jpg";
-import heroLogo from "@/assets/optimized/generated-image.png";
+import heroLogoPng from "@/assets/optimized/generated-image.png";
+import heroLogoWebp from "@/assets/optimized/generated-image.webp";
+import heroLogoAvif from "@/assets/optimized/generated-image.avif";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Sparkles, TrendingUp, Target } from "lucide-react";
 import { InteractiveRobotSpline } from "@/components/ui/interactive-3d-robot";
@@ -64,9 +66,12 @@ const Hero = () => {
             <div className="relative">
               <div className="w-32 h-32 sm:w-48 sm:h-48 md:w-64 md:h-64 lg:w-80 lg:h-80 xl:w-96 xl:h-96 relative bg-transparent">
                 <ResponsiveImage
-                  src={heroLogo}
+                  src={heroLogoPng}
+                  webpSrc={heroLogoWebp}
+                  avifSrc={heroLogoAvif}
                   alt="HearthBeacon 3D Logo"
                   className="w-full h-full object-contain"
+                  sizes="(min-width:1280px) 24rem, (min-width:1024px) 20rem, (min-width:768px) 16rem, 8rem"
 
        />
               </div>
