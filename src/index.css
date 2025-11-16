@@ -1,0 +1,598 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Smooth scrolling for better navigation experience */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 24 94% 50%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    /* Brand extensions - HearthBeacon inspired */
+    --brand-ember: 20 100% 52%;
+    --brand-rose: 345 85% 58%;
+    --brand-purple: 270 85% 68%;
+    --brand-cyan: 190 85% 58%;
+    --brand-beacon-red: 348 85% 47%;
+    --brand-beacon-blue: 207 100% 47%;
+    --brand-flame-orange: 25 100% 58%;
+    --brand-shield-blue: 207 85% 65%;
+    --gradient-primary: linear-gradient(135deg, hsl(var(--brand-beacon-red)), hsl(var(--brand-flame-orange)));
+    --gradient-dashboard: linear-gradient(135deg, hsl(var(--brand-beacon-blue)/0.1), hsl(var(--brand-shield-blue)/0.1), hsl(var(--brand-beacon-red)/0.1));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--brand-beacon-red)/0.95), hsl(var(--brand-flame-orange)/0.85), hsl(var(--brand-beacon-blue)/0.75));
+    --gradient-hero-to-header: linear-gradient(180deg, hsl(var(--brand-beacon-red)/0.9), hsl(var(--brand-flame-orange)/0.7), hsl(var(--brand-shield-blue)/0.5), hsl(var(--background)/0.8), hsl(var(--background)));
+    --gradient-header: linear-gradient(180deg, hsl(var(--background)), hsl(var(--brand-beacon-blue)/0.05));
+    --gradient-footer: linear-gradient(0deg, hsl(var(--brand-beacon-red)/0.08), hsl(var(--background)));
+    --shadow-elevated: 0 10px 30px -10px hsl(var(--brand-beacon-red) / 0.35);
+    --shadow-glow: 0 0 40px hsl(var(--brand-flame-orange) / 0.35);
+    --shadow-soft: 0 4px 20px -4px hsl(var(--brand-beacon-blue) / 0.15);
+    --shadow-beacon: 0 0 60px hsl(var(--brand-beacon-red) / 0.25), 0 0 30px hsl(var(--brand-flame-orange) / 0.3);
+    --shadow-hero-logo: 0 0 80px hsl(var(--brand-beacon-red) / 0.4), 0 0 40px hsl(var(--brand-flame-orange) / 0.5), 0 20px 40px hsl(var(--brand-beacon-blue) / 0.3);
+
+    /* Enhanced shadows for professional look */
+    --shadow-card: 0 1px 3px 0 hsl(var(--brand-beacon-blue) / 0.1), 0 1px 2px -1px hsl(var(--brand-beacon-blue) / 0.1);
+    --shadow-card-hover: 0 10px 25px -5px hsl(var(--brand-beacon-red) / 0.1), 0 8px 10px -6px hsl(var(--brand-beacon-red) / 0.1);
+    --shadow-button: 0 4px 6px -1px hsl(var(--brand-beacon-red) / 0.1), 0 2px 4px -2px hsl(var(--brand-beacon-red) / 0.1);
+    --shadow-button-hover: 0 10px 15px -3px hsl(var(--brand-beacon-red) / 0.1), 0 4px 6px -4px hsl(var(--brand-beacon-red) / 0.1);
+    --shadow-section: 0 20px 25px -5px hsl(var(--brand-beacon-blue) / 0.1), 0 8px 10px -6px hsl(var(--brand-beacon-blue) / 0.1);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    background: linear-gradient(135deg, hsl(var(--background)), hsl(var(--brand-beacon-blue)/0.02));
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Enhanced typography */
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /* Smooth transitions for interactive elements */
+  a, button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Enhanced focus states */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--brand-beacon-red));
+    outline-offset: 2px;
+  }
+
+  /* Custom glow animation */
+  @keyframes beacon-glow {
+    0%, 100% { box-shadow: var(--shadow-beacon); }
+    50% { box-shadow: 0 0 80px hsl(var(--brand-beacon-red) / 0.4), 0 0 40px hsl(var(--brand-flame-orange) / 0.5); }
+  }
+
+  .beacon-glow {
+    animation: beacon-glow 3s ease-in-out infinite;
+  }
+
+  /* Enhanced hero logo glow */
+  @keyframes hero-beacon-glow {
+    0%, 100% { box-shadow: var(--shadow-hero-logo); }
+    50% { box-shadow: 0 0 100px hsl(var(--brand-beacon-red) / 0.6), 0 0 60px hsl(var(--brand-flame-orange) / 0.7), 0 25px 50px hsl(var(--brand-beacon-blue) / 0.4); }
+  }
+
+  .hero-beacon-glow {
+    animation: hero-beacon-glow 4s ease-in-out infinite;
+  }
+
+  /* Smooth gradient animations */
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+
+  .gradient-animate {
+    background-size: 200% 200%;
+    animation: gradient-shift 6s ease-in-out infinite;
+  }
+
+  /* Enhanced card animations */
+  @keyframes card-float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .card-float {
+    animation: card-float 6s ease-in-out infinite;
+  }
+
+  /* Professional section dividers */
+  .section-divider {
+    position: relative;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--brand-beacon-blue) / 0.3), transparent);
+  }
+
+  .section-divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, hsl(var(--brand-beacon-red)), hsl(var(--brand-flame-orange)));
+    border-radius: 2px;
+  }
+
+  /* Enhanced button states */
+  .btn-professional {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, hsl(var(--brand-beacon-red)), hsl(var(--brand-flame-orange)));
+    border: none;
+    color: white;
+    font-weight: 600;
+    letter-spacing: 0.025em;
+    box-shadow: var(--shadow-button);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-professional:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-button-hover);
+  }
+
+  .btn-professional::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+  }
+
+  .btn-professional:hover::before {
+    left: 100%;
+  }
+
+  /* Professional card styles */
+  .card-professional {
+    background: hsl(var(--card));
+    border: 1px solid hsl(var(--border) / 0.1);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .card-professional:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+    border-color: hsl(var(--brand-beacon-red) / 0.2);
+  }
+
+  /* Enhanced section backgrounds */
+  .section-bg {
+    background: linear-gradient(135deg, 
+      hsl(var(--background)), 
+      hsl(var(--brand-beacon-blue) / 0.02),
+      hsl(var(--brand-shield-blue) / 0.01)
+    );
+  }
+
+  .section-bg-alt {
+    background: linear-gradient(135deg, 
+      hsl(var(--brand-beacon-blue) / 0.02),
+      hsl(var(--background)),
+      hsl(var(--brand-flame-orange) / 0.01)
+    );
+  }
+
+  /* Professional grid layouts */
+  .grid-professional {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  }
+
+  /* Enhanced spacing system */
+  .section-padding {
+    padding: 5rem 0;
+  }
+
+  .section-padding-sm {
+    padding: 3rem 0;
+  }
+
+  .section-padding-lg {
+    padding: 7rem 0;
+  }
+
+  /* Professional text gradients */
+  .text-gradient-primary {
+    background: linear-gradient(135deg, hsl(var(--brand-beacon-red)), hsl(var(--brand-flame-orange)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-secondary {
+    background: linear-gradient(135deg, hsl(var(--brand-beacon-blue)), hsl(var(--brand-shield-blue)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Enhanced responsive design */
+  @media (max-width: 768px) {
+    .section-padding {
+      padding: 3rem 0;
+    }
+    
+    .section-padding-lg {
+      padding: 4rem 0;
+    }
+  }
+
+  /* Professional scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--muted));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, hsl(var(--brand-beacon-red)), hsl(var(--brand-flame-orange)));
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, hsl(var(--brand-beacon-red) / 0.8), hsl(var(--brand-flame-orange) / 0.8));
+  }
+
+  /* Transparent logo styles */
+  .logo-transparent {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: normal;
+    filter: none;
+  }
+
+  .logo-transparent img {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: normal;
+    filter: none;
+  }
+
+  /* Enhanced transparent logo for hero section */
+  .logo-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: relative;
+    display: inline-block;
+  }
+
+  /* Transparent background for header and footer logos */
+  .logo-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .logo-image {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: normal;
+    filter: 
+      drop-shadow(0 2px 8px rgba(0, 0, 0, 0.1));
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Transparent background for header and footer logo images */
+  .logo-container .logo-image {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: normal;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Force transparency for all logo images */
+  .logo-container img {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: normal !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Additional specificity to override any remaining styles */
+  .logo-container.logo-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Override any Tailwind or other CSS that might add backgrounds */
+  .logo-container,
+  .logo-container *,
+  .logo-container *::before,
+  .logo-container *::after {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Force remove any remaining background styles */
+  .logo-container {
+    all: unset !important;
+    display: inline-block !important;
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  /* Force image transparency and remove any background */
+  .logo-container img,
+  .logo-image {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    filter: none !important;
+    -webkit-filter: none !important;
+  }
+
+  /* Remove any potential image background */
+  .logo-container img {
+    background-image: none !important;
+    background-size: auto !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+  }
+
+  .logo-image:hover {
+    filter: 
+      drop-shadow(0 0 30px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 60px rgba(255, 255, 255, 0.3))
+      brightness(1.2)
+      contrast(1.3);
+    transform: scale(1.05);
+  }
+
+  /* Hero-specific logo enhancements */
+  .hero-beacon-glow .logo-image {
+    filter: 
+      drop-shadow(0 0 30px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 60px rgba(255, 255, 255, 0.3))
+      drop-shadow(0 0 80px rgba(255, 255, 255, 0.2))
+      brightness(1.15)
+      contrast(1.25);
+  }
+
+  /* Hero logo specific styling */
+  .hero-logo {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-logo .logo-image {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: multiply;
+    filter: 
+      drop-shadow(0 0 25px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 50px rgba(255, 255, 255, 0.3))
+      drop-shadow(0 0 75px rgba(255, 255, 255, 0.2))
+      brightness(1.2)
+      contrast(1.3);
+  }
+
+  .hero-logo:hover .logo-image {
+    filter: 
+      drop-shadow(0 0 35px rgba(255, 255, 255, 0.5))
+      drop-shadow(0 0 70px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 100px rgba(255, 255, 255, 0.3))
+      brightness(1.3)
+      contrast(1.4);
+  }
+
+  /* New Hero Logo Component Styles */
+  .hero-logo-container {
+    background: transparent !important;
+    background-color: transparent !important;
+    position: relative;
+    display: inline-block;
+  }
+
+  .hero-logo-image {
+    background: transparent !important;
+    background-color: transparent !important;
+    mix-blend-mode: normal;
+    filter: 
+      drop-shadow(0 0 30px rgba(255, 255, 255, 0.4))
+      drop-shadow(0 0 60px rgba(255, 255, 255, 0.3))
+      brightness(1.15)
+      contrast(1.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .hero-logo-image:hover {
+    filter: 
+      drop-shadow(0 0 40px rgba(255, 255, 255, 0.5))
+      drop-shadow(0 0 80px rgba(255, 255, 255, 0.4))
+      brightness(1.25)
+      contrast(1.35);
+    transform: scale(1.05);
+  }
+
+  /* Force perfect transparency for hero logo */
+  img[src*="Hero 3D Logo"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3)) brightness(1.2) contrast(1.5) saturate(1.8) hue-rotate(0deg) !important;
+    mix-blend-mode: difference !important;
+    -webkit-filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.3)) brightness(1.2) contrast(1.5) saturate(1.8) hue-rotate(0deg) !important;
+    -webkit-mix-blend-mode: difference !important;
+  }
+
+  /* Transparent container layer for hero logo */
+  .bg-transparent {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+  }
+
+  /* Ensure logo blends with transparent container */
+  .bg-transparent img[src*="Hero 3D Logo"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    mix-blend-mode: difference !important;
+    -webkit-mix-blend-mode: difference !important;
+  }
+
+  /* Additional override for hero logo transparency */
+  .hero-logo img[src*="Hero 3D Logo"],
+  .group img[src*="Hero 3D Logo"] {
+    background: transparent !important;
+    background-color: transparent !important;
+    background-image: none !important;
+    mix-blend-mode: difference !important;
+    -webkit-mix-blend-mode: difference !important;
+  }
+}
+
+/* Hide Spline watermark */
+.spline-watermark,
+[class*="spline-watermark"],
+[class*="watermark"],
+div[style*="position: fixed"][style*="bottom"][style*="right"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Hide Spline branding elements */
+div[style*="background"][style*="border-radius"][style*="padding"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
